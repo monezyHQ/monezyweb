@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monezy App</title>
     <script>
+        // Runtime config: read by AppConfig.wasmJs.kt via globalThis.MONEZY_BASE_URL.
+        // Dev (page served from localhost, e.g. wasmJsBrowserDevelopmentRun) = the local kit in
+        // Monezy-Work/local-dev on port 8000; anywhere else = the prod API.
+        window.MONEZY_BASE_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+            ? "http://localhost:8000"
+            : "https://api.monezy.in";
+    </script>
+    <script>
         // Handle URL changes for deep links
         function handleUrlChange() {
             const hash = window.location.hash.substring(1); // Remove #
@@ -46,7 +54,7 @@
           e.src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";
           g=f.getElementsByTagName("script")[0];
           g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
-          mixpanel.init("96f91a1ab7047773913f0495dd0455b7");
+          mixpanel.init(["localhost","127.0.0.1"].includes(location.hostname) ? "7f86c827fd0c9d7aa856f638bf13192c" : "96f91a1ab7047773913f0495dd0455b7"); // debug token on a local page
     </script>
 
     <!-- Favicons -->
